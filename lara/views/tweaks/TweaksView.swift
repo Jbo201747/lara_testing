@@ -98,6 +98,19 @@ struct TweaksView: View {
                             }
                         }
                     }
+                    Button("GPU decoy scan (UAT ctx)") {
+                        uatLive = "decoy scan..."
+                        startUatLive()
+                        DispatchQueue.global(qos: .userInitiated).async {
+                            let rc = gpu_uat_decoy_scan(0)
+                            DispatchQueue.main.async {
+                                uatLive = String(cString: gpu_uat_progress())
+                                globallogger.log("(decoy) status \(rc): \(String(cString: gpu_uat_last_summary()))")
+                                stopUatLive()
+                            }
+                        }
+                    }
+                    .disabled(!mgr.sbxready)
                     if !uatLive.isEmpty {
                         Text(uatLive)
                             .font(.system(.caption, design: .monospaced))
