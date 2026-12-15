@@ -18,7 +18,7 @@ xcodebuild \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY="" \
   CODE_SIGN_ENTITLEMENTS="Config/lara.entitlements" \
-  OTHER_LDFLAGS='$(inherited) -framework Metal' \
+  OTHER_LDFLAGS='$(inherited) -framework Metal -framework IOKit' \
   archive \
   -archivePath "$PWD/build/lara.xcarchive" > "$PWD/build/xcodebuild.log" 2>&1
 XCODE_RC=$?
