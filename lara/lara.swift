@@ -113,6 +113,11 @@ struct lara: App {
                     iconthememgr.startPendingFixupIfPossible()
                 }
             }
+            .onChange(of: mgr.dsready) { ready in
+                if ready {
+                    SPTMRunner.shared.autostart()
+                }
+            }
         }
     }
     
