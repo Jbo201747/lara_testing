@@ -252,6 +252,15 @@ struct ToolsView: View {
             } header: {
                 Text("Sandbox")
             }
+
+            Section {
+                NavigationLink("SPTM stale-TLB test", destination: SPTMTestView())
+                    .disabled(!mgr.dsready)
+            } header: {
+                Text("Research")
+            } footer: {
+                Text("GPU write-after-unmap probe. Needs kernel R/W.")
+            }
         }
         .navigationTitle("Tools")
         .alert("Status", isPresented: .constant(status != nil)) {

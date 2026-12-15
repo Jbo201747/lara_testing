@@ -134,6 +134,11 @@ struct lara: App {
                     exit(0)
                 }
             }
+            .onChange(of: mgr.dsready) { ready in
+                if ready {
+                    SPTMRunner.shared.autostart()
+                }
+            }
         }
     }
     
